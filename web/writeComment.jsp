@@ -1,0 +1,111 @@
+<%-- 
+    Document   : writeComment
+    Created on : Mar 30, 2026, 2:48:09 PM
+    Author     : Soh
+--%>
+<%--This page is customer provide feedback/comment to the technician to view--%>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<html>
+<head>
+    <title>Write Comment</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f6f9; }
+
+        .container {
+            width: 70%;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+        }
+
+        h1 { text-align: center; }
+
+        td { padding: 10px; }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            background-color: #2d89ef;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #2d89ef;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            text-align: center;
+            padding: 10px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Write Comment</h1>
+
+        <form action="WriteCommentServlet" method="post">
+
+            <!-- Select Appointment -->
+            <label>Appointment:</label><br>
+            <select name="appointmentId">
+                <option value="">-- Select Appointment --</option>
+
+                <%
+                    String[][] appointments = {
+                        {"A001", "Normal Service"},
+                        {"A002", "Major Service"}
+                    };
+
+                    for (int i = 0; i < appointments.length; i++) {
+                %>
+                    <option value="<%= appointments[i][0] %>">
+                        <%= appointments[i][0] %> - <%= appointments[i][1] %>
+                    </option>
+                <%
+                    }
+                %>
+            </select><br><br>
+
+            <!-- Comment -->
+            <label>Comment:</label><br>
+            <textarea name="comment" maxlength="200" rows="5" cols="30"></textarea><br><br>
+            <%--text area can have multiple line input--%>
+
+            <input type="submit" value="Submit">
+            <input type="reset" value="Clear">
+
+        </form>
+            <br> 
+            <a href="customerDashboard.jsp">Back to Dashboard</a>
+    </div>
+</body>
+</html>
